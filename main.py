@@ -42,6 +42,10 @@ HEADINGS = ["You need", "The blend", "Method", "Safety"]
 
 
 def validate(text):
+    if text != text.strip():
+        raise ValueError("text has leading or trailing whitespace")
+    if "30 ml" not in text:
+        raise ValueError("missing total size '30 ml'")
     lowered = text.lower()
     missing = [note for note in NOTES if note not in lowered]
     if missing:
